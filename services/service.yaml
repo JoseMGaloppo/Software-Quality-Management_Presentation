@@ -1,0 +1,25 @@
+# 1. API Version (Service es un objeto "core")
+apiVersion: v1
+
+# 2. Kind: El tipo de objeto
+kind: Service
+
+# 3. Metadata: Nombre del Service
+metadata:
+  name: mi-app-web-svc # "svc" es una buena convención para Services
+
+# 4. Spec: La especificación
+spec:
+  # 4a. Tipo: ClusterIP es el default. Solo accesible dentro del clúster.
+  type: ClusterIP
+
+  # 4b. Selector: ¡La parte más importante!
+  # Debe coincidir con las etiquetas de los PODS (definidas en el template del Deployment)
+  selector:
+    app: mi-app-web # <--- Así "encuentra" a los Pods del Deployment
+
+  # 4c. Puertos: Mapeo de puertos
+  ports:
+  - protocol: TCP
+    port: 80 # <--- El puerto en el que este Service "escuchará"
+    targetPort: 80 # <--- El puerto al que debe enviar el tráfico (el containerPort del Pod)

@@ -1,0 +1,25 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: mi-app-web-hpa # Nombre para el HPA
+spec:
+  # 1. A quién vigilar:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: my-app-deployment # <-- El nombre de tu 'deployment.yaml'
+
+  # 2. Límites de escalado:
+  minReplicas: 2   # Queremos empezar con 2 (coincide con tu Deployment)
+  maxReplicas: 10  # Si el estrés es mucho, crecerá hasta 10
+
+  # 3. La Regla:
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        # Objetivo del 50%. 
+        # Si el uso promedio supera el 50% del 'request' (ej. 50m de 100m), escalará.
+        averageUtilization: 10

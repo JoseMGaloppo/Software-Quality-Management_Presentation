@@ -1,0 +1,31 @@
+# 1. API Version (Ingress vive en "networking")
+apiVersion: networking.k8s.io/v1
+
+# 2. Kind: El tipo de objeto
+kind: Ingress
+
+# 3. Metadata: Nombre del Ingress
+metadata:
+  name: mi-app-web-ingress
+  annotations:
+    # Esta anotación es común para decirle al Ingress Nginx cómo reescribir la ruta
+    nginx.ingress.kubernetes.io/rewrite-target: /
+
+# 4. Spec: Las reglas de enrutamiento
+spec:
+  # 4a. Clase de Ingress: Le dice qué controller debe manejar esto
+  # "nginx" es el nombre del controller que habilitaste con 'minikube addons enable ingress'
+  ingressClassName: nginx
+
+  # 4b. Reglas: Una lista de reglas de enrutamiento
+  rules:
+  - http:
+      paths:
+      - path: / # <--- Ruta de la URL que queremos capturar
+        pathType: Prefix
+        backend:
+          # 4c. Backend: A dónde enviar el tráfico
+          service:
+            name: mi-app-web-svc # <--- El nombre del Service que creamos arriba
+            port:
+              number: 80 # <--- El puerto del Service
